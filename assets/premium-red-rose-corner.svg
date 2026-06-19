@@ -1,0 +1,33 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="roseGrad1" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="50%" stop-color="#DC143C"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </radialGradient>
+    <linearGradient id="leafGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E7D32"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+  </defs>
+  <!-- Main rose bloom -->
+  <g transform="translate(25,25)">
+    <!-- Back petals -->
+    <path d="M35 2 Q50 5 58 18 Q66 31 60 42 Q54 53 42 55 Q30 57 22 48 Q14 39 16 25 Q18 11 35 2Z" fill="url(#roseGrad1)" opacity="0.7"/>
+    <!-- Mid petals -->
+    <path d="M35 10 Q45 16 50 25 Q55 34 50 40 Q45 46 38 47 Q31 48 26 42 Q21 36 24 25 Q27 14 35 10Z" fill="#DC143C" opacity="0.85"/>
+    <!-- Inner petals -->
+    <path d="M35 18 Q40 22 43 28 Q46 34 43 38 Q40 42 36 42 Q32 42 29 38 Q26 34 28 28 Q30 22 35 18Z" fill="#FF4D6D"/>
+    <!-- Bud center -->
+    <circle cx="35" cy="32" r="5" fill="#D4AF37"/>
+    <!-- Small leaf -->
+    <path d="M15 50 Q20 42 26 44 Q30 46 26 52 Q24 56 15 50Z" fill="url(#leafGrad1)"/>
+  </g>
+  <!-- Corner stem -->
+  <path d="M0 2 L2 2 L2 0 M0 2 Q5 5 10 8 Q20 15 25 25" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Small buds along stem -->
+  <circle cx="8" cy="6" r="2.5" fill="#FF4D6D"/>
+  <circle cx="15" cy="13" r="2" fill="#DC143C"/>
+  <!-- Gold accent dots -->
+  <circle cx="2" cy="2" r="1.5" fill="#D4AF37"/>
+</svg>

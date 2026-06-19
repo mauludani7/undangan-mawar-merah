@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Rizky & Eka — Mawar Merah</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rose: {
+                            DEFAULT: '#DC143C',
+                            light: '#FF4D6D',
+                            dark: '#8B0000',
+                            deep: '#4A0000',
+                        },
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB', dark: '#AA7C11' },
+                        rosegold: '#E8A87C',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GLightbox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1A0000; }
+        ::-webkit-scrollbar-thumb { background: #DC143C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8B0000; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #1A0000 0%, #0D0000 50%, #1A0000 100%);
+            color: #F5E6E6;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(139, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glass-card:hover {
+            border-color: rgba(220, 20, 60, 0.7);
+            box-shadow: 0 8px 40px 0 rgba(220, 20, 60, 0.25), 0 0 60px 0 rgba(220, 20, 60, 0.1);
+            transform: translateY(-4px);
+        }
+        .glass-card:hover .corner-rose::before,
+        .glass-card:hover .corner-rose::after,
+        .glass-card:hover .corner-rose-inner::before,
+        .glass-card:hover .corner-rose-inner::after {
+            border-color: #FF4D6D;
+        }
+
+        .rose-border {
+            border: 1px solid #DC143C;
+        }
+
+        .rose-glow {
+            text-shadow: 0 0 12px rgba(220, 20, 60, 0.5);
+        }
+
+        .gold-rose-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 30%, #DC143C 70%, #8B0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+        }
+
+        .bg-rose-gradient {
+            background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+        }
+
+        section {
+            padding-top: 5rem !important;
+            padding-bottom: 5rem !important;
+        }
+        @media (min-width: 768px) {
+            section {
+                padding-top: 8rem !important;
+                padding-bottom: 8rem !important;
+            }
+        }
+        #hero {
+            padding-top: 3rem !important;
+            padding-bottom: 3rem !important;
+        }
+
+        .corner-rose {
+            position: relative;
+        }
+        .corner-rose::before, .corner-rose::after,
+        .corner-rose-inner::before, .corner-rose-inner::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: #DC143C;
+            border-style: solid;
+            pointer-events: none;
+        }
+        .corner-rose::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+        .corner-rose::after { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+        .corner-rose-inner::before { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+        .corner-rose-inner::after { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+        .reveal-y { opacity: 0; transform: translateY(40px); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); }
+
+        .music-btn {
+            position: fixed; bottom: 24px; right: 24px; z-index: 100;
+            background: rgba(139, 0, 0, 0.85); border: 1px solid #DC143C;
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #DC143C; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+        .music-btn:hover { transform: scale(1.1); background: #DC143C; color: #fff; }
+        .music-btn.playing i { animation: rotateMusic 4s linear infinite; }
+        @keyframes rotateMusic { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Petal Fall Animation */
+        .petal {
+            position: fixed; top: -60px; z-index: 55;
+            width: 20px; height: 24px; opacity: 0;
+            pointer-events: none;
+        }
+        .petal svg { width: 100%; height: 100%; }
+
+        /* Intro scene styles */
+        #intro {
+            position: fixed; inset: 0; z-index: 60;
+            display: none;
+            background: radial-gradient(ellipse at center, #2A0000 0%, #0D0000 70%, #000 100%);
+            flex-direction: column; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        #intro .scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+        
+        .bloom-rose { transform: scale(0); opacity: 0; }
+        .intro-title { opacity: 0; }
+        
+        /* Pulse overlay for Buka Undangan button */
+        .pulse-red {
+            animation: pulseRed 2s ease-in-out infinite;
+        }
+        @keyframes pulseRed {
+            0%, 100% { box-shadow: 0 0 20px rgba(220,20,60,0.4); }
+            50% { box-shadow: 0 0 40px rgba(220,20,60,0.8), 0 0 60px rgba(220,20,60,0.3); }
+        }
+
+        /* Countdown glow */
+        .countdown-glow {
+            text-shadow: 0 0 15px rgba(220, 20, 60, 0.6);
+        }
+
+        /* Typewriter */
+        .typewriter { overflow: hidden; white-space: nowrap; border-right: 2px solid #D4AF37; animation: blink 0.8s step-end infinite; }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        /* Timeline styles */
+        .timeline-dot { width: 16px; height: 16px; background: #DC143C; border: 3px solid #D4AF37; border-radius: 50%; position: absolute; left: -8px; top: 6px; z-index: 2; }
+        .timeline-line { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #DC143C, #8B0000); }
+
+        /* Floating petals on wishes */
+        .wish-petal { position: absolute; opacity: 0.3; pointer-events: none; }
+        @keyframes floatPetal { 0% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } 100% { transform: translateY(0) rotate(360deg); } }
+
+        /* Tooltip for copy */
+        .copy-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #DC143C; color: white; padding: 8px 20px; border-radius: 8px; font-size: 14px; z-index: 200; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+
+        @media (max-width: 640px) {
+            section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Button -->
+    <button id="music-toggle" class="music-btn hidden">
+        <i class="fa-solid fa-compact-disc text-xl"></i>
+    </button>
+
+    <!-- Canvas Background Particles -->
+    <canvas id="bg-particles" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-30"></canvas>
+
+    <!-- Copy Toast -->
+    <div id="copy-toast" class="copy-toast">✓ Tersalin!</div>
+
+    <!-- ================================ -->
+    <!-- CINEMATIC INTRODUCTION PETALS    -->
+    <!-- ================================ -->
+    <div id="intro-petals-container"></div>
+
+    <!-- ================================ -->
+    <!-- 1. LANDING SCREEN                -->
+    <!-- ================================ -->
+    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 overflow-hidden"
+         style="background: radial-gradient(ellipse at center, #2A0000 0%, #0D0000 60%, #000 100%);">
+        
+        <!-- Background rose pattern -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="rose-bg" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+                        <path d="M60 10 Q75 0 85 10 Q95 20 85 30 Q75 40 60 35 Q45 40 35 30 Q25 20 35 10 Q45 0 60 10Z" fill="#DC143C" opacity="0.3"/>
+                        <path d="M60 18 Q70 12 75 18 Q80 24 75 28 Q70 32 60 30 Q50 32 45 28 Q40 24 45 18 Q50 12 60 18Z" fill="#8B0000" opacity="0.2"/>
+                        <path d="M60 22 Q65 18 68 22 Q71 26 68 28 Q65 30 60 29 Q55 30 52 28 Q49 26 52 22 Q55 18 60 22Z" fill="#FF4D6D" opacity="0.15"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#rose-bg)"/>
+            </svg>
+        </div>
+
+        <div class="absolute inset-0 opacity-15 pointer-events-none flex items-center justify-center">
+            <img src="assets/floral-border-frame.svg" alt="" class="w-full h-full max-w-lg">
+        </div>
+
+        <!-- Premium Red Rose Corner Ornaments -->
+        <div class="absolute top-4 left-4 w-20 h-20 md:w-24 md:h-24 opacity-50">
+            <img src="assets/premium-red-rose-corner.svg" alt="rose corner" class="w-full h-full">
+        </div>
+        <div class="absolute top-4 right-4 w-20 h-20 md:w-24 md:h-24 opacity-50" style="transform:scaleX(-1);">
+            <img src="assets/premium-red-rose-corner.svg" alt="rose corner" class="w-full h-full">
+        </div>
+        <div class="absolute bottom-4 left-4 w-20 h-20 md:w-24 md:h-24 opacity-50" style="transform:scaleY(-1);">
+            <img src="assets/premium-red-rose-corner.svg" alt="rose corner" class="w-full h-full">
+        </div>
+        <div class="absolute bottom-4 right-4 w-20 h-20 md:w-24 md:h-24 opacity-50" style="transform:scale(-1,-1);">
+            <img src="assets/premium-red-rose-corner.svg" alt="rose corner" class="w-full h-full">
+        </div>
+
+        <!-- Large Rose SVG Center -->
+        <div class="mb-8 w-28 h-28 md:w-36 md:h-36" style="box-shadow:0 0 40px rgba(220,20,60,0.4),0 0 80px rgba(220,20,60,0.2);border-radius:50%;">
+            <img src="assets/rose-bouquet-photo.jpg" alt="Red Rose Bouquet" class="w-full h-full object-cover rounded-full">
+        </div>
+
+        <!-- Title -->
+        <h2 class="font-playfair text-gold-rose-gradient text-2xl md:text-4xl font-bold mb-3" style="color: #D4AF37;">The Wedding of</h2>
+        <h1 class="font-playfair gold-rose-gradient text-4xl md:text-6xl font-bold mb-2">Rizky &amp; Eka</h1>
+        <p class="text-[#E8A87C] text-lg md:text-xl mb-1 font-light tracking-widest uppercase">25 . 12 . 2026</p>
+        <div class="flex items-center gap-2 text-rose text-sm mb-10">
+            <i class="fa-solid fa-rose text-xs"></i>
+            <span>— Mawar Merah —</span>
+            <i class="fa-solid fa-rose text-xs"></i>
+        </div>
+
+        <!-- Buka Undangan Button -->
+        <button id="btn-buka" class="relative px-10 py-4 bg-rose-gradient text-white font-playfair text-lg rounded-full pulse-red transition-all duration-300 hover:scale-105">
+            <i class="fa-solid fa-envelope mr-2"></i>Buka Undangan
+        </button>
+        <p class="text-gray-500 text-xs mt-6 tracking-wider"><i class="fa-solid fa-arrow-down mr-1 animate-bounce"></i> Klik untuk membuka</p>
+    </div>
+
+    <!-- ================================ -->
+    <!-- 2. CINEMATIC INTRO (15-17s)      -->
+    <!-- ================================ -->
+    <div id="intro" class="hidden">
+        <!-- Scene 1: Petal rain (0-4s) -->
+        <div id="scene-1" class="scene">
+            <div class="text-center">
+                <svg class="w-20 h-20 md:w-28 md:h-28 mx-auto mb-6" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 Q65 20 72 40 Q79 60 72 72 Q65 84 50 85 Q35 84 28 72 Q21 60 28 40 Q35 20 50 10Z" fill="#DC143C" opacity="0.8"/>
+                    <path d="M50 25 Q58 32 62 45 Q66 58 62 65 Q58 72 50 73 Q42 72 38 65 Q34 58 38 45 Q42 32 50 25Z" fill="#FF4D6D"/>
+                    <circle cx="50" cy="52" r="6" fill="#D4AF37"/>
+                </svg>
+                <p class="font-playfair text-rose text-lg md:text-2xl italic opacity-70">Di dalam setiap kelopak, ada cerita cinta...</p>
+            </div>
+        </div>
+
+        <!-- Scene 2: Rose blooms (4-8s) -->
+        <div id="scene-2" class="scene">
+            <svg id="intro-rose" class="bloom-rose w-40 h-40 md:w-56 md:h-56" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="roseGrad" cx="50%" cy="50%">
+                        <stop offset="0%" stop-color="#FF4D6D"/>
+                        <stop offset="50%" stop-color="#DC143C"/>
+                        <stop offset="100%" stop-color="#8B0000"/>
+                    </radialGradient>
+                </defs>
+                <!-- Layer 1 -->
+                <path d="M100 10 Q145 25 165 60 Q185 95 175 125 Q165 155 135 170 Q105 185 75 170 Q45 155 35 125 Q25 95 45 60 Q65 25 100 10Z" fill="url(#roseGrad)" opacity="0.7"/>
+                <!-- Layer 2 -->
+                <path d="M100 30 Q135 42 150 70 Q165 98 155 120 Q145 142 120 150 Q95 158 70 150 Q45 142 35 120 Q25 98 40 70 Q55 42 100 30Z" fill="#DC143C" opacity="0.85"/>
+                <!-- Layer 3 -->
+                <path d="M100 55 Q122 62 132 80 Q142 98 135 112 Q128 126 110 132 Q92 138 75 132 Q58 126 52 112 Q46 98 55 80 Q65 62 100 55Z" fill="#FF4D6D"/>
+                <!-- Inner -->
+                <path d="M100 75 Q112 80 117 92 Q122 104 117 112 Q112 120 100 122 Q88 120 83 112 Q78 104 83 92 Q88 80 100 75Z" fill="#FF6B8A"/>
+                <circle cx="100" cy="100" r="8" fill="#D4AF37"/>
+                <path d="M25 120 Q35 105 48 112" fill="none" stroke="#2E7D32" stroke-width="3"/>
+                <path d="M175 120 Q165 105 152 112" fill="none" stroke="#2E7D32" stroke-width="3"/>
+                <path d="M35 148 Q45 135 58 140" fill="none" stroke="#2E7D32" stroke-width="2"/>
+                <path d="M165 148 Q155 135 142 140" fill="none" stroke="#2E7D32" stroke-width="2"/>
+            </svg>
+            <!-- Sparkle particles container -->
+            <div id="intro-sparkles" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+
+        <!-- Scene 3: Vines (8-11s) -->
+        <div id="scene-3" class="scene">
+            <svg class="absolute bottom-0 left-0 w-48 h-48 md:w-72 md:h-72" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 200 Q30 160 50 140 Q70 120 60 90 Q50 60 80 40 Q110 20 100 0" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round">
+                    <animate attributeName="stroke-dashoffset" from="800" to="0" dur="2.5s" begin="0s" fill="freeze"/>
+                    <animate attributeName="stroke-dasharray" from="800" to="800" dur="0.01s" begin="0s" fill="freeze"/>
+                </path>
+                <path d="M20 180 Q40 160 55 150" fill="none" stroke="#DC143C" stroke-width="2">
+                    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="1.5s" fill="freeze"/>
+                </path>
+                <circle cx="80" cy="40" r="6" fill="#DC143C">
+                    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="2s" fill="freeze"/>
+                </circle>
+                <path d="M55 150 Q60 140 65 145" fill="#2E7D32">
+                    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="1.8s" fill="freeze"/>
+                </path>
+            </svg>
+            <svg class="absolute bottom-0 right-0 w-48 h-48 md:w-72 md:h-72" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M200 200 Q170 160 150 140 Q130 120 140 90 Q150 60 120 40 Q90 20 100 0" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round">
+                    <animate attributeName="stroke-dashoffset" from="800" to="0" dur="2.5s" begin="0s" fill="freeze"/>
+                    <animate attributeName="stroke-dasharray" from="800" to="800" dur="0.01s" begin="0s" fill="freeze"/>
+                </path>
+                <path d="M180 180 Q160 160 145 150" fill="none" stroke="#DC143C" stroke-width="2">
+                    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="1.5s" fill="freeze"/>
+                </path>
+                <circle cx="120" cy="40" r="6" fill="#DC143C">
+                    <animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="2s" fill="freeze"/>
+                </circle>
+            </svg>
+            <div class="text-center relative z-10">
+                <p class="font-playfair text-[#E8A87C] text-xl md:text-3xl italic">Seperti mawar yang mekar...</p>
+                <p class="font-playfair text-[#E8A87C] text-lg md:text-2xl italic mt-3">Cinta kami tumbuh indah</p>
+            </div>
+        </div>
+
+        <!-- Scene 4: Names typewriter (11-14s) -->
+        <div id="scene-4" class="scene">
+            <div class="text-center">
+                <svg class="w-12 h-12 md:w-16 md:h-16 mx-auto mb-6" viewBox="0 0 100 100">
+                    <path d="M50 15 Q65 25 72 45 Q79 65 72 75 Q65 85 50 86 Q35 85 28 75 Q21 65 28 45 Q35 25 50 15Z" fill="#DC143C" opacity="0.6"/>
+                    <path d="M50 30 Q58 38 62 52 Q66 66 62 72 Q58 78 50 79 Q42 78 38 72 Q34 66 38 52 Q42 38 50 30Z" fill="#FF4D6D"/>
+                    <circle cx="50" cy="57" r="5" fill="#D4AF37"/>
+                </svg>
+                <h2 class="font-playfair gold-rose-gradient text-4xl md:text-7xl font-bold mb-4 typewriter" id="typewriter-names">Rizky & Eka</h2>
+                <p class="text-[#E8A87C] text-lg md:text-xl opacity-0" id="scene4-tagline">Bersatu dalam cinta, abadi selamanya</p>
+            </div>
+        </div>
+
+        <!-- Scene 5: Final transition (14-17s) -->
+        <div id="scene-5" class="scene" style="background: radial-gradient(ellipse at center, #3A0000 0%, #1A0000 40%, #0D0000 100%);">
+            <div class="text-center">
+                <p class="font-playfair text-[#E8A87C] text-2xl md:text-4xl italic">— ❀ —</p>
+                <p class="font-playfair gold-rose-gradient text-lg md:text-2xl mt-4">Bismillahirrahmanirrahim</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================ -->
+    <!-- MAIN CONTENT                     -->
+    <!-- ================================ -->
+    <div id="main" class="relative min-h-screen" style="display: none;">
+        <div class="fixed inset-0 pointer-events-none z-[1] opacity-10" style="background-image:url('assets/rose-petal-pattern.svg');background-repeat:repeat;background-size:200px;"></div>
+        <!-- Section-specific petals container -->
+        <div id="section-petals" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+        <!-- ============================================ -->
+        <!-- 2. COVER / HERO                              -->
+        <!-- ============================================ -->
+        <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 z-10">
+            <!-- Monogram Frame Background -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
+                <img src="assets/red-rose-monogram-frame.svg" alt="" class="w-72 h-72 md:w-96 md:h-96">
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none overflow-hidden rounded-2xl"><img src="assets/rose-closeup-photo.jpg" alt="" class="w-full h-full object-cover"></div>
+            <div class="glass-card rounded-2xl p-8 md:p-16 max-w-2xl w-full corner-rose">
+                <div class="corner-rose-inner"></div>
+                <!-- Rose divider top -->
+                <div class="mb-6 flex justify-center">
+                    <img src="assets/gold-rose-divider.svg" alt="rose divider" class="w-48 h-12 md:w-64 md:h-16 opacity-70">
+                </div>
+                
+                <p class="font-playfair text-gold text-lg mb-2">Assalamu&rsquo;alaikum Wr. Wb.</p>
+                <h1 class="font-playfair gold-rose-gradient text-4xl md:text-6xl font-bold mb-3">Rizky</h1>
+                <p class="font-playfair text-[#E8A87C] text-xl">&amp;</p>
+                <h1 class="font-playfair gold-rose-gradient text-4xl md:text-6xl font-bold mb-4">Eka</h1>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto my-4"></div>
+                <p class="text-gray-300 text-sm md:text-base">Dengan memohon rahmat dan ridho Allah SWT</p>
+                <p class="text-gray-300 text-sm md:text-base mb-6">Kami bermaksud menyelenggarakan resepsi pernikahan</p>
+                <p class="font-playfair gold-rose-gradient text-xl md:text-2xl font-bold">Kamis, 25 Desember 2026</p>
+                <div class="flex items-center justify-center gap-4 mt-6 text-sm">
+                    <span class="text-gray-400"><i class="fa-regular fa-clock text-rose mr-1"></i> 09:00 WIB</span>
+                    <span class="text-gray-400"><i class="fa-solid fa-location-dot text-rose mr-1"></i> Gedung Serbaguna</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rose divider -->
+        <div class="relative z-10 flex justify-center py-4 rose-divider-wrap">
+            <img src="assets/gold-rose-divider.svg" alt="divider" class="w-40 h-10 md:w-56 md:h-14 opacity-50">
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 3. AYAT                                      -->
+        <!-- ============================================ -->
+        <section id="ayat" class="relative z-10 px-4">
+            <div class="max-w-3xl mx-auto glass-card rounded-2xl p-8 md:p-12 text-center corner-rose">
+                <div class="corner-rose-inner"></div>
+                <p class="text-2xl md:text-3xl font-playfair text-rose mb-6 leading-loose" dir="rtl">
+                    وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                </p>
+                <p class="text-gray-300 italic mb-4">&ldquo;Dan di antara tanda-tanda kekuasaan-Nya Dia menciptakan untukmu pasangan dari jenismu sendiri supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo;</p>
+                <p class="text-[#E8A87C] text-sm">— QS. Ar-Rum: 21</p>
+                <div class="flex justify-center gap-2 mt-6">
+                    <span class="w-2 h-2 rounded-full bg-rose"></span>
+                    <span class="w-8 h-0.5 bg-rose-gradient mt-1"></span>
+                    <span class="w-2 h-2 rounded-full bg-rose"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 4. BRIDE & GROOM PROFILE                     -->
+        <!-- ============================================ -->
+        <section id="profile" class="relative z-10 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">Mempelai</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Bride -->
+                    <div class="glass-card rounded-2xl p-8 text-center corner-rose">
+                        <div class="corner-rose-inner"></div>
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-rose flex items-center justify-center overflow-hidden bg-rose-gradient bg-opacity-20">
+                            <i class="fa-solid fa-rose text-3xl text-white"></i>
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-white">Rizky</h3>
+                        <p class="text-[#E8A87C] text-sm mb-2">Putri Bpk. Ahmad &amp; Ibu Siti</p>
+                        <p class="text-gray-400 text-xs"><i class="fa-brands fa-instagram text-rose mr-1"></i> @rizky</p>
+                    </div>
+                    <!-- Groom -->
+                    <div class="glass-card rounded-2xl p-8 text-center corner-rose">
+                        <div class="corner-rose-inner"></div>
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-rose flex items-center justify-center overflow-hidden bg-rose-gradient bg-opacity-20">
+                            <i class="fa-solid fa-rose text-3xl text-white"></i>
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-white">Eka</h3>
+                        <p class="text-[#E8A87C] text-sm mb-2">Putra Bpk. Budi &amp; Ibu Dewi</p>
+                        <p class="text-gray-400 text-xs"><i class="fa-brands fa-instagram text-rose mr-1"></i> @eka</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rose divider -->
+        <div class="relative z-10 flex justify-center py-4 rose-divider-wrap">
+            <img src="assets/gold-rose-divider.svg" alt="divider" class="w-40 h-10 md:w-56 md:h-14 opacity-50">
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 5. LOVE STORY TIMELINE                       -->
+        <!-- ============================================ -->
+        <section id="story" class="relative z-10 px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">Cerita Kami</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div class="flex justify-center mb-8"><img src="assets/rose-heart.svg" alt="" class="w-20 h-20 opacity-60"></div>
+                <div class="relative pl-8 space-y-12">
+                    <div class="timeline-line"></div>
+                    <div class="relative">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card rounded-xl p-6 ml-4">
+                            <p class="text-gold text-sm font-semibold">2018</p>
+                            <h4 class="font-playfair text-lg text-white">Pertemuan Pertama</h4>
+                            <p class="text-gray-400 text-sm">Bertemu di acara organisasi kampus, berawal dari satu proyek yang sama.</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card rounded-xl p-6 ml-4">
+                            <p class="text-gold text-sm font-semibold">2021</p>
+                            <h4 class="font-playfair text-lg text-white">Mulai Serius</h4>
+                            <p class="text-gray-400 text-sm">Setelah lulus bersama, kami memutuskan untuk melangkah lebih serius.</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card rounded-xl p-6 ml-4">
+                            <p class="text-gold text-sm font-semibold">2024</p>
+                            <h4 class="font-playfair text-lg text-white">Lamaran</h4>
+                            <p class="text-gray-400 text-sm">Momen lamaran dihadiri keluarga besar, penuh haru dan bahagia.</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card rounded-xl p-6 ml-4">
+                            <p class="text-gold text-sm font-semibold">2026</p>
+                            <h4 class="font-playfair text-lg text-white">Pernikahan</h4>
+                            <p class="text-gray-400 text-sm">Resmi menjadi pasangan suami istri pada 25 Desember 2026.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rose divider -->
+        <div class="relative z-10 flex justify-center py-4 rose-divider-wrap">
+            <img src="assets/gold-rose-divider.svg" alt="divider" class="w-40 h-10 md:w-56 md:h-14 opacity-50">
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 6. EVENT DETAILS                             -->
+        <!-- ============================================ -->
+        <section id="event" class="relative z-10 px-4">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">Acara</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Akad -->
+                    <div class="glass-card rounded-2xl p-8 text-center corner-rose">
+                        <div class="corner-rose-inner"></div>
+                        <i class="fa-solid fa-ring text-3xl text-rose mb-4"></i>
+                        <h3 class="font-playfair text-xl text-white mb-2">Akad Nikah</h3>
+                        <p class="text-[#E8A87C] text-sm mb-1">Kamis, 25 Desember 2026</p>
+                        <p class="text-gray-400 text-sm">08:00 - 10:00 WIB</p>
+                        <p class="text-gray-400 text-xs mt-2">Gedung Serbaguna<br>Jl. Mawar Indah No. 123, Jakarta</p>
+                    </div>
+                    <!-- Resepsi -->
+                    <div class="glass-card rounded-2xl p-8 text-center corner-rose">
+                        <div class="corner-rose-inner"></div>
+                        <i class="fa-solid fa-champagne-glasses text-3xl text-rose mb-4"></i>
+                        <h3 class="font-playfair text-xl text-white mb-2">Resepsi</h3>
+                        <p class="text-[#E8A87C] text-sm mb-1">Kamis, 25 Desember 2026</p>
+                        <p class="text-gray-400 text-sm">10:00 - 16:00 WIB</p>
+                        <p class="text-gray-400 text-xs mt-2">Gedung Serbaguna<br>Jl. Mawar Indah No. 123, Jakarta</p>
+                    </div>
+                </div>
+                <!-- Google Maps -->
+                <div class="glass-card rounded-2xl p-6 mt-6 text-center">
+                    <button onclick="window.open('https://maps.google.com/?q=Jakarta+Indonesia','_blank')" class="bg-rose-gradient text-white px-8 py-3 rounded-full hover:opacity-90 transition-all text-sm">
+                        <i class="fa-solid fa-map-location-dot mr-2"></i>Buka Google Maps
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rose divider -->
+        <div class="relative z-10 flex justify-center py-4 rose-divider-wrap">
+            <img src="assets/gold-rose-divider.svg" alt="divider" class="w-40 h-10 md:w-56 md:h-14 opacity-50">
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 7. GALLERY                                   -->
+        <!-- ============================================ -->
+        <section id="gallery" class="relative z-10 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">Galeri</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 gallery-grid">
+                    <a href="https://placehold.co/600x800/DC143C/FFFFFF?text=Momen+1" class="glightbox block rounded-xl overflow-hidden border border-rose/30 hover:border-rose transition-all duration-300 aspect-[3/4]">
+                        <img src="https://placehold.co/600x800/DC143C/FFFFFF?text=Momen+1" alt="Momen 1" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                    </a>
+                    <a href="https://placehold.co/600x800/8B0000/F5E6E6?text=Momen+2" class="glightbox block rounded-xl overflow-hidden border border-rose/30 hover:border-rose transition-all duration-300 aspect-[3/4]">
+                        <img src="https://placehold.co/600x800/8B0000/F5E6E6?text=Momen+2" alt="Momen 2" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                    </a>
+                    <a href="https://placehold.co/600x800/DC143C/FFFFFF?text=Momen+3" class="glightbox block rounded-xl overflow-hidden border border-rose/30 hover:border-rose transition-all duration-300 aspect-[3/4]">
+                        <img src="https://placehold.co/600x800/DC143C/FFFFFF?text=Momen+3" alt="Momen 3" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                    </a>
+                    <a href="https://placehold.co/600x800/8B0000/F5E6E6?text=Momen+4" class="glightbox block rounded-xl overflow-hidden border border-rose/30 hover:border-rose transition-all duration-300 aspect-[3/4]">
+                        <img src="https://placehold.co/600x800/8B0000/F5E6E6?text=Momen+4" alt="Momen 4" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                    </a>
+                    <a href="https://placehold.co/600x800/DC143C/FFFFFF?text=Momen+5" class="glightbox block rounded-xl overflow-hidden border border-rose/30 hover:border-rose transition-all duration-300 aspect-[3/4]">
+                        <img src="https://placehold.co/600x800/DC143C/FFFFFF?text=Momen+5" alt="Momen 5" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                    </a>
+                    <a href="assets/rose-garden-photo.jpg" class="glightbox block rounded-xl overflow-hidden border border-rose/30 hover:border-rose transition-all duration-300 aspect-[3/4]">
+                        <img src="assets/rose-garden-photo.jpg" alt="Rose Garden" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rose divider -->
+        <div class="relative z-10 flex justify-center py-4 rose-divider-wrap">
+            <img src="assets/gold-rose-divider.svg" alt="divider" class="w-40 h-10 md:w-56 md:h-14 opacity-50">
+        </div>
+
+        <!-- ============================================ -->
+        <!-- 8. RSVP FORM                                 -->
+        <!-- ============================================ -->
+        <section id="rsvp" class="relative z-10 px-4">
+            <div class="max-w-xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">RSVP</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div class="glass-card rounded-2xl p-8 corner-rose">
+                    <div class="corner-rose-inner"></div>
+                    <form id="rsvp-form" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-1">Nama <span class="text-rose">*</span></label>
+                            <input type="text" id="rsvp-name" required class="w-full bg-black/40 border border-rose/40 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-rose focus:outline-none transition-colors" placeholder="Nama lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-1">Email</label>
+                            <input type="email" id="rsvp-email" class="w-full bg-black/40 border border-rose/40 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-rose focus:outline-none transition-colors" placeholder="contoh@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-3">Kehadiran</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="rsvp-attend" value="hadir" checked class="accent-rose">
+                                    <span class="text-gray-300 text-sm">Hadir</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="rsvp-attend" value="tidak" class="accent-rose">
+                                    <span class="text-gray-300 text-sm">Tidak Hadir</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="rsvp-attend" value="ragu" class="accent-rose">
+                                    <span class="text-gray-300 text-sm">Masih Ragu</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-1">Jumlah Tamu</label>
+                            <select id="rsvp-guests" class="w-full bg-black/40 border border-rose/40 rounded-lg px-4 py-3 text-white focus:border-rose focus:outline-none transition-colors">
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm mb-1">Pesan</label>
+                            <textarea id="rsvp-message" rows="3" class="w-full bg-black/40 border border-rose/40 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-rose focus:outline-none transition-colors" placeholder="Tulis pesan untuk mempelai..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-rose-gradient text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all">
+                            <i class="fa-regular fa-paper-plane mr-2"></i>Kirim
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 9. GIFT / WEDDING GIFT                       -->
+        <!-- ============================================ -->
+        <section id="gift" class="relative z-10 px-4">
+            <div class="max-w-xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">Hadiah</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-4"></div>
+                <p class="text-gray-400 text-sm text-center mb-8">Doa &amp; restu adalah hadiah terindah. Bagi yang ingin memberi tanda kasih:</p>
+                <div class="space-y-4">
+                    <!-- Bank A -->
+                    <div class="glass-card rounded-xl p-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-gold text-sm font-semibold">Bank BCA</p>
+                            <p class="text-white font-mono">1234567890</p>
+                            <p class="text-gray-400 text-xs">a.n. Rizky &amp; Eka</p>
+                        </div>
+                        <button onclick="copyText('1234567890', this)" class="bg-rose-gradient text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-all">
+                            <i class="fa-regular fa-copy mr-1"></i>Salin
+                        </button>
+                    </div>
+                    <!-- Bank B -->
+                    <div class="glass-card rounded-xl p-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-gold text-sm font-semibold">Bank Mandiri</p>
+                            <p class="text-white font-mono">9876543210</p>
+                            <p class="text-gray-400 text-xs">a.n. Rizky &amp; Eka</p>
+                        </div>
+                        <button onclick="copyText('9876543210', this)" class="bg-rose-gradient text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-all">
+                            <i class="fa-regular fa-copy mr-1"></i>Salin
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative bottom rose -->
+                <div class="mt-8 flex justify-center opacity-40">
+                    <img src="assets/red-rose-monogram-frame.svg" alt="" class="w-24 h-24">
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 10. WISHES / GUEST BOOK                       -->
+        <!-- ============================================ -->
+        <section id="wishes" class="relative z-10 px-4">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold text-center mb-4">Ucapan</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div id="wishes-list" class="space-y-4 mb-8">
+                    <div class="glass-card rounded-xl p-5">
+                        <p class="font-playfair text-white font-semibold">Keluarga Besar</p>
+                        <p class="text-gray-300 text-sm mt-1 italic">"Selamat menempuh hidup baru, semoga sakinah mawadah warahmah."</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <p class="font-playfair text-white font-semibold">Teman Kampus</p>
+                        <p class="text-gray-300 text-sm mt-1 italic">"Akhirnya! Doa terbaik untuk kalian berdua!"</p>
+                    </div>
+                </div>
+                <div class="absolute inset-0 opacity-10 pointer-events-none overflow-hidden rounded-2xl"><img src="assets/rose-petals-photo.jpg" alt="" class="w-full h-full object-cover"></div>
+                <div class="glass-card rounded-2xl p-6 corner-rose">
+                    <div class="corner-rose-inner"></div>
+                    <form id="wish-form" class="flex gap-3">
+                        <input type="text" id="wish-name" placeholder="Nama" class="flex-1 bg-black/40 border border-rose/40 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-rose focus:outline-none transition-colors text-sm">
+                        <input type="text" id="wish-text" placeholder="Tulis ucapan..." class="flex-1 bg-black/40 border border-rose/40 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-rose focus:outline-none transition-colors text-sm">
+                        <button type="submit" class="bg-rose-gradient text-white px-5 rounded-lg hover:opacity-90 transition-all">
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 11. COUNTDOWN                                 -->
+        <!-- ============================================ -->
+        <section id="countdown" class="relative z-10 px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="font-playfair gold-rose-gradient text-3xl md:text-5xl font-bold mb-4">Menuju Hari Bahagia</h2>
+                <div class="w-16 h-0.5 bg-rose-gradient mx-auto mb-8"></div>
+                <div class="grid grid-cols-4 gap-3 md:gap-6 countdown-glow">
+                    <div class="glass-card rounded-2xl p-4 md:p-8 corner-rose">
+                        <div class="corner-rose-inner"></div>
+                        <p id="countdown-days" class="font-playfair text-4xl md:text-6xl font-bold gold-rose-gradient">00</p>
+                        <p class="text-gray-400 text-xs md:text-sm mt-2">Hari</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 md:p-8">
+                        <p id="countdown-hours" class="font-playfair text-4xl md:text-6xl font-bold gold-rose-gradient">00</p>
+                        <p class="text-gray-400 text-xs md:text-sm mt-2">Jam</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 md:p-8">
+                        <p id="countdown-minutes" class="font-playfair text-4xl md:text-6xl font-bold gold-rose-gradient">00</p>
+                        <p class="text-gray-400 text-xs md:text-sm mt-2">Menit</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 md:p-8">
+                        <p id="countdown-seconds" class="font-playfair text-4xl md:text-6xl font-bold gold-rose-gradient">00</p>
+                        <p class="text-gray-400 text-xs md:text-sm mt-2">Detik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 12. FOOTER                                    -->
+        <!-- ============================================ -->
+        <section id="footer" class="relative z-10 px-4 pb-12">
+            <div class="max-w-xl mx-auto text-center">
+                <!-- Corner ornaments -->
+                <div class="absolute top-0 left-0 w-16 h-16 opacity-30 pointer-events-none">
+                    <img src="assets/premium-red-rose-corner.svg" alt="" class="w-full h-full">
+                </div>
+                <div class="absolute top-0 right-0 w-16 h-16 opacity-30 pointer-events-none" style="transform:scaleX(-1);">
+                    <img src="assets/premium-red-rose-corner.svg" alt="" class="w-full h-full">
+                </div>
+                <div class="glass-card rounded-2xl p-8 corner-rose">
+                    <div class="corner-rose-inner"></div>
+                    <div class="flex justify-center mb-4">
+                        <img src="assets/gold-rose-divider.svg" alt="rose" class="w-48 h-12 opacity-60">
+                    </div>
+                    <h3 class="font-playfair gold-rose-gradient text-xl font-bold mb-3">Terima Kasih</h3>
+                    <p class="text-gray-400 text-sm mb-6">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+                    <p class="font-playfair text-[#E8A87C] text-lg mb-1">Rizky &amp; Eka</p>
+                    <p class="text-gray-500 text-xs mb-6">Kamis, 25 Desember 2026</p>
+                    <div class="w-16 h-0.5 bg-rose-gradient mx-auto"></div>
+                    <p class="text-gray-600 text-xs mt-6">
+                        <span class="text-rose">bahagiakami.com</span> &mdash; Undangan Digital
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- end #main -->
+
+    <!-- ================================ -->
+    <!-- JAVASCRIPT                       -->
+    <!-- ================================ -->
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    <script>
+        // ==========================================
+        // 1. BACKGROUND PARTICLES (Canvas)
+        // ==========================================
+        (function initParticles() {
+            var canvas = document.getElementById('bg-particles');
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var W, H;
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (var i = 0; i < 60; i++) {
+                particles.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: Math.random() * 3 + 1,
+                    dx: (Math.random() - 0.5) * 0.5,
+                    dy: (Math.random() - 0.5) * 0.5,
+                    color: i % 2 === 0 ? 'rgba(220,20,60,' : 'rgba(212,175,55,'
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                particles.forEach(function(p) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + (0.1 + Math.random() * 0.2) + ')';
+                    ctx.fill();
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    if (p.x > W) p.x = 0;
+                    if (p.x < 0) p.x = W;
+                    if (p.y > H) p.y = 0;
+                    if (p.y < 0) p.y = H;
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ==========================================
+        // 2. PETAL RAIN (Background during intro)
+        // ==========================================
+        (function createPetals() {
+            var container = document.getElementById('intro-petals-container');
+            var petalCount = 55; // More petals for rich rose intro
+            var petalSVG = '<svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 Q18 6 20 12 Q22 18 19 22 Q16 26 12 26 Q8 26 5 22 Q2 18 4 12 Q6 6 12 2Z" fill="currentColor"/><path d="M12 6 Q15 8 16 12 Q17 16 15 18 Q13 20 12 20 Q11 20 9 18 Q7 16 8 12 Q9 8 12 6Z" fill="rgba(255,255,255,0.2)"/></svg>';
+            
+            for (var i = 0; i < petalCount; i++) {
+                var petal = document.createElement('div');
+                petal.className = 'petal';
+                var size = 14 + Math.random() * 16;
+                var isDark = Math.random() > 0.5;
+                var color = isDark ? '#DC143C' : (Math.random() > 0.5 ? '#FF4D6D' : '#8B0000');
+                petal.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + (size * 1.2) + 'px;--delay:' + (Math.random() * 5) + 's;--left:' + ((Math.random() - 0.5) * 200) + 'px;--speed:' + (5 + Math.random() * 8) + 's;--rotate:' + (Math.random() * 360) + 'deg;color:' + color + ';';
+                petal.innerHTML = petalSVG;
+                petal.style.animation = 'none';
+                petal.style.display = 'none';
+                container.appendChild(petal);
+            }
+        })();
+
+        // ==========================================
+        // 3. CINEMATIC INTRO SEQUENCE
+        // ==========================================
+        var introPlaying = false;
+
+        function startIntro() {
+            if (introPlaying) return;
+            introPlaying = true;
+
+            // Hide landing, show intro
+            document.getElementById('loading-screen').style.display = 'none';
+            document.getElementById('music-toggle').classList.remove('hidden');
+
+            var intro = document.getElementById('intro');
+            intro.style.display = 'flex';
+
+            // Show petals
+            var petals = document.querySelectorAll('.petal');
+            var style = document.createElement('style');
+            style.id = 'petal-style';
+            style.textContent = '';
+            petals.forEach(function(p, i) {
+                var delay = parseFloat(p.style.getPropertyValue('--delay')) || 0;
+                var speed = parseFloat(p.style.getPropertyValue('--speed')) || 8;
+                var left = parseFloat(p.style.getPropertyValue('--left')) || 0;
+                var rotate = parseFloat(p.style.getPropertyValue('--rotate')) || 0;
+                style.textContent += '.petal:nth-child(' + (i + 1) + '){animation:petalFall' + i + ' ' + speed + 's linear ' + delay + 's infinite;}';
+                style.textContent += '@keyframes petalFall' + i + '{0%{transform:translateX(0) translateY(0) rotate(0deg);opacity:0;}10%{opacity:0.7;}90%{opacity:0.5;}100%{transform:translateX(' + left + 'px) translateY(110vh) rotate(' + rotate + 'deg);opacity:0;}}';
+            });
+            document.head.appendChild(style);
+            petals.forEach(function(p) { p.style.display = 'block'; });
+
+            var scenes = [
+                document.getElementById('scene-1'),
+                document.getElementById('scene-2'),
+                document.getElementById('scene-3'),
+                document.getElementById('scene-4'),
+                document.getElementById('scene-5')
+            ];
+
+            // Scene 1 (0-4s)
+            setTimeout(function() {
+                scenes[0].style.opacity = '1';
+                gsap.to(scenes[0], { opacity: 1, duration: 0.8, ease: 'power2.out' });
+            }, 100);
+
+            // Transition Scene 1 → 2 (4s)
+            setTimeout(function() {
+                gsap.to(scenes[0], { opacity: 0, duration: 0.8, ease: 'power2.in' });
+                scenes[1].style.opacity = '1';
+                gsap.to(scenes[1], { opacity: 1, duration: 0.5 });
+                // Animate rose bloom
+                gsap.to('#intro-rose', { scale: 1, opacity: 1, duration: 2.5, ease: 'back.out(1.7)' });
+                // Create sparkles - gold and red
+                var sparkleContainer = document.getElementById('intro-sparkles');
+                for (var s = 0; s < 35; s++) {
+                    var spark = document.createElement('div');
+                    spark.style.cssText = 'position:absolute;left:' + (40 + Math.random() * 20) + '%;top:' + (30 + Math.random() * 40) + '%;width:4px;height:4px;background:#D4AF37;border-radius:50%;opacity:0;';
+                    sparkleContainer.appendChild(spark);
+                    gsap.to(spark, { opacity: 0.8 + Math.random() * 0.2, scale: 1 + Math.random() * 1.5, duration: 1 + Math.random(), delay: i * 0.15, yoyo: true, repeat: -1, ease: 'power2.inOut' });
+                    // Use s, not i, for the closure
+                    gsap.to(spark, { opacity: 0.8 + Math.random() * 0.2, scale: 1 + Math.random() * 1.5, duration: 1 + Math.random(), delay: s * 0.15, yoyo: true, repeat: -1, ease: 'power2.inOut' });
+                }
+            }, 4000);
+
+            // Transition Scene 2 → 3 (8s)
+            setTimeout(function() {
+                gsap.to(scenes[1], { opacity: 0, duration: 0.8 });
+                scenes[2].style.opacity = '1';
+                gsap.to(scenes[2], { opacity: 1, duration: 0.5 });
+            }, 8000);
+
+            // Transition Scene 3 → 4 (11s)
+            setTimeout(function() {
+                gsap.to(scenes[2], { opacity: 0, duration: 0.8 });
+                scenes[3].style.opacity = '1';
+                gsap.to(scenes[3], { opacity: 1, duration: 0.5 });
+                // Typewriter effect for names
+                var el = document.getElementById('typewriter-names');
+                var text = 'Rizky & Eka';
+                var typewriterContainer = el;
+                el.style.overflow = 'hidden';
+                el.style.borderRight = '2px solid #D4AF37';
+                el.style.whiteSpace = 'nowrap';
+                el.style.width = '0';
+                el.style.animation = 'none';
+                var step = 0;
+                function typeChar() {
+                    if (step <= text.length) {
+                        el.style.width = (step * 14) + 'px';
+                        step++;
+                        setTimeout(typeChar, 120);
+                    } else {
+                        document.getElementById('scene4-tagline').style.opacity = '1';
+                        gsap.to('#scene4-tagline', { opacity: 1, duration: 1, delay: 0.5 });
+                    }
+                }
+                typeChar();
+            }, 11000);
+
+            // Transition Scene 4 → 5 (14s)
+            setTimeout(function() {
+                gsap.to(scenes[3], { opacity: 0, duration: 0.8 });
+                scenes[4].style.opacity = '1';
+                gsap.to(scenes[4], { opacity: 1, duration: 0.5 });
+            }, 14000);
+
+            // End intro → Main content (17s)
+            setTimeout(function() {
+                gsap.to(intro, { opacity: 0, duration: 1.5, ease: 'power2.inOut', onComplete: function() {
+                    intro.style.display = 'none';
+                    document.getElementById('main').style.display = 'block';
+                    // Stop petals
+                    petals.forEach(function(p) { p.style.display = 'none'; });
+                    // Init GSAP ScrollTrigger reveals
+                    initScrollReveal();
+                    // Start countdown
+                    startCountdown();
+                    initGLightbox();
+                }});
+            }, 17000);
+        }
+
+        // ==========================================
+        // 4. BUKA UNDANGAN HANDLER
+        // ==========================================
+        document.getElementById('btn-buka').addEventListener('click', function() {
+            // Try to play music
+            var music = document.getElementById('bg-music');
+            music.play().catch(function(){});
+            startIntro();
+        });
+
+        // ==========================================
+        // 5. GSAP SCROLL REVEALS
+        // ==========================================
+        function initScrollReveal() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            var revealEls = document.querySelectorAll('section');
+            revealEls.forEach(function(section) {
+                var cards = section.querySelectorAll('.glass-card, .grid > div, .relative > div.relative');
+                cards.forEach(function(card, idx) {
+                    if (!card.classList.contains('glass-card') && !card.closest('.grid')) return;
+                    // Rose-themed reveal: stagger + scale + red glow
+                    gsap.from(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        y: 80,
+                        opacity: 0,
+                        scale: 0.92,
+                        duration: 1.0,
+                        delay: idx * 0.12,
+                        ease: 'power3.out',
+                        onStart: function() {
+                            card.style.boxShadow = '0 0 30px rgba(220,20,60,0.3)';
+                        },
+                        onComplete: function() {
+                            card.style.boxShadow = '';
+                        }
+                    });
+                });
+            });
+
+            // Roses and dividers fade-in-up
+            document.querySelectorAll('.rose-divider-wrap').forEach(function(el) {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: 'top 92%' },
+                    y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'
+                });
+            });
+        }
+
+        // ==========================================
+        // 6. COUNTDOWN TIMER
+        // ==========================================
+        function startCountdown() {
+            var wedding = new Date('2026-12-25T09:00:00+07:00').getTime();
+
+            function tick() {
+                var now = new Date().getTime();
+                var diff = wedding - now;
+                if (diff <= 0) {
+                    document.getElementById('countdown-days').textContent = '00';
+                    document.getElementById('countdown-hours').textContent = '00';
+                    document.getElementById('countdown-minutes').textContent = '00';
+                    document.getElementById('countdown-seconds').textContent = '00';
+                    return;
+                }
+                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // ==========================================
+        // 7. GLIGHTBOX
+        // ==========================================
+        function initGLightbox() {
+            if (typeof GLightbox !== 'undefined') {
+                GLightbox({ selector: '.glightbox' });
+            }
+        }
+
+        // ==========================================
+        // 8. COPY TEXT
+        // ==========================================
+        function copyText(text, btn) {
+            navigator.clipboard.writeText(text).then(function() {
+                var toast = document.getElementById('copy-toast');
+                toast.style.opacity = '1';
+                toast.textContent = '\u2713 Tersalin!';
+                if (btn) {
+                    btn.innerHTML = '<i class=\"fa-solid fa-check mr-1\"></i>Tersalin';
+                    btn.style.background = '#2E7D32';
+                    setTimeout(function() {
+                        btn.innerHTML = '<i class=\"fa-regular fa-copy mr-1\"></i>Salin';
+                        btn.style.background = '';
+                    }, 2000);
+                }
+                setTimeout(function() { toast.style.opacity = '0'; }, 2000);
+            }).catch(function() {
+                alert('Gagal menyalin. Silakan salin manual: ' + text);
+            });
+        }
+
+        // ==========================================
+        // 9. RSVP FORM
+        // ==========================================
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('rsvp-name').value;
+            Swal.fire({
+                title: 'Terima Kasih!',
+                text: name + ', konfirmasi kehadiranmu sudah kami terima.',
+                icon: 'success',
+                confirmButtonColor: '#DC143C',
+                background: '#1A0000',
+                color: '#F5E6E6',
+                iconColor: '#DC143C'
+            });
+            this.reset();
+        });
+
+        // ==========================================
+        // 10. WISHES FORM
+        // ==========================================
+        document.getElementById('wish-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var name = document.getElementById('wish-name').value || 'Tamu';
+            var text = document.getElementById('wish-text').value;
+            if (!text) return;
+
+            var list = document.getElementById('wishes-list');
+            var card = document.createElement('div');
+            card.className = 'glass-card rounded-xl p-5 wish-card';
+            card.innerHTML = '<p class="font-playfair text-white font-semibold">' + name + '</p><p class="text-gray-300 text-sm mt-1 italic">"' + text + '"</p>';
+            list.insertBefore(card, list.firstChild);
+
+            document.getElementById('wish-name').value = '';
+            document.getElementById('wish-text').value = '';
+        });
+
+        // ==========================================
+        // 11. MUSIC TOGGLE
+        // ==========================================
+        document.getElementById('music-toggle').addEventListener('click', function() {
+            var music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play();
+                this.classList.add('playing');
+            } else {
+                music.pause();
+                this.classList.remove('playing');
+            }
+        });
+
+        console.log('Mawar Merah template loaded ✅');
+    </script>
+</body>
+</html>

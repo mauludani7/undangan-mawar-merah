@@ -1,0 +1,28 @@
+<svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#DC143C" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#DC143C" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="roseGradDiv" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="50%" stop-color="#DC143C"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </radialGradient>
+  </defs>
+  <!-- Lines -->
+  <line x1="10" y1="20" x2="80" y2="20" stroke="url(#lineGrad)" stroke-width="1.5"/>
+  <line x1="120" y1="20" x2="190" y2="20" stroke="url(#lineGrad)" stroke-width="1.5"/>
+  <!-- Center rose -->
+  <g transform="translate(100,20)">
+    <path d="M0 -12 Q6 -8 8 -2 Q10 4 7 8 Q4 12 0 12 Q-4 12 -7 8 Q-10 4 -8 -2 Q-6 -8 0 -12Z" fill="url(#roseGradDiv)"/>
+    <path d="M0 -6 Q4 -3 5 0 Q6 3 4 5 Q2 7 0 7 Q-2 7 -4 5 Q-6 3 -5 0 Q-4 -3 0 -6Z" fill="#FF4D6D"/>
+    <circle cx="0" cy="2" r="2" fill="#D4AF37"/>
+  </g>
+  <!-- Small leaves -->
+  <path d="M82 18 Q86 14 90 17 Q92 20 88 22 Q85 24 82 18Z" fill="#2E7D32" opacity="0.7"/>
+  <path d="M118 18 Q114 14 110 17 Q108 20 112 22 Q115 24 118 18Z" fill="#2E7D32" opacity="0.7"/>
+</svg>

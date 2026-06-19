@@ -1,0 +1,64 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="roseGradMono" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="40%" stop-color="#DC143C"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </radialGradient>
+    <linearGradient id="leafGradMono" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E7D32"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer decorative circle -->
+  <circle cx="150" cy="150" r="130" fill="none" stroke="#DC143C" stroke-width="2" opacity="0.3"/>
+  <circle cx="150" cy="150" r="125" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.2" stroke-dasharray="4 4"/>
+  
+  <!-- Corner roses (4 corners of inner frame) -->
+  <!-- Top-left rose -->
+  <g transform="translate(60,60)">
+    <path d="M15 2 Q22 4 27 12 Q32 20 27 28 Q22 36 15 35 Q8 34 5 27 Q2 20 5 12 Q8 4 15 2Z" fill="url(#roseGradMono)" opacity="0.8"/>
+    <path d="M15 8 Q19 11 21 16 Q23 21 21 24 Q19 27 15 27 Q11 27 9 24 Q7 21 9 16 Q11 11 15 8Z" fill="#FF4D6D"/>
+    <circle cx="15" cy="18" r="3" fill="#D4AF37"/>
+    <path d="M5 30 Q10 25 14 27" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
+  </g>
+  <!-- Top-right rose -->
+  <g transform="translate(225,60)">
+    <path d="M15 2 Q22 4 27 12 Q32 20 27 28 Q22 36 15 35 Q8 34 5 27 Q2 20 5 12 Q8 4 15 2Z" fill="url(#roseGradMono)" opacity="0.8"/>
+    <path d="M15 8 Q19 11 21 16 Q23 21 21 24 Q19 27 15 27 Q11 27 9 24 Q7 21 9 16 Q11 11 15 8Z" fill="#FF4D6D"/>
+    <circle cx="15" cy="18" r="3" fill="#D4AF37"/>
+    <path d="M25 30 Q20 25 16 27" fill="none" stroke="#2E7D32" stroke-width="1.5"/>
+  </g>
+  <!-- Bottom-left rose -->
+  <g transform="translate(60,225)">
+    <path d="M15 2 Q22 4 27 12 Q32 20 27 28 Q22 36 15 35 Q8 34 5 27 Q2 20 5 12 Q8 4 15 2Z" fill="url(#roseGradMono)" opacity="0.8"/>
+    <path d="M15 8 Q19 11 21 16 Q23 21 21 24 Q19 27 15 27 Q11 27 9 24 Q7 21 9 16 Q11 11 15 8Z" fill="#FF4D6D"/>
+    <circle cx="15" cy="18" r="3" fill="#D4AF37"/>
+  </g>
+  <!-- Bottom-right rose -->
+  <g transform="translate(225,225)">
+    <path d="M15 2 Q22 4 27 12 Q32 20 27 28 Q22 36 15 35 Q8 34 5 27 Q2 20 5 12 Q8 4 15 2Z" fill="url(#roseGradMono)" opacity="0.8"/>
+    <path d="M15 8 Q19 11 21 16 Q23 21 21 24 Q19 27 15 27 Q11 27 9 24 Q7 21 9 16 Q11 11 15 8Z" fill="#FF4D6D"/>
+    <circle cx="15" cy="18" r="3" fill="#D4AF37"/>
+  </g>
+  
+  <!-- Vine frame -->
+  <path d="M90 75 Q120 68 150 70 Q180 68 210 75" fill="none" stroke="#2E7D32" stroke-width="2" opacity="0.5"/>
+  <path d="M90 225 Q120 232 150 230 Q180 232 210 225" fill="none" stroke="#2E7D32" stroke-width="2" opacity="0.5"/>
+  <path d="M75 90 Q68 120 70 150 Q68 180 75 210" fill="none" stroke="#2E7D32" stroke-width="2" opacity="0.5"/>
+  <path d="M225 90 Q232 120 230 150 Q232 180 225 210" fill="none" stroke="#2E7D32" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Center monogram area -->
+  <circle cx="150" cy="150" r="55" fill="none" stroke="#DC143C" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="150" cy="150" r="50" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.2"/>
+  
+  <!-- Decorative inner vines -->
+  <path d="M110 150 Q120 130 150 125 Q180 130 190 150" fill="none" stroke="#2E7D32" stroke-width="1.5" opacity="0.4"/>
+  <path d="M150 110 Q155 130 155 150" fill="none" stroke="#2E7D32" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Gold accent stars -->
+  <circle cx="150" cy="95" r="2" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="150" cy="205" r="2" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="95" cy="150" r="2" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="205" cy="150" r="2" fill="#D4AF37" opacity="0.6"/>
+</svg>

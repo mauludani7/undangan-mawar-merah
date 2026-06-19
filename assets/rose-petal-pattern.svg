@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="petal_grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#DC143C;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#8B0000;stop-opacity:0.05" />
+    </radialGradient>
+    
+    <symbol id="petal" viewBox="0 0 40 40">
+      <path d="M20,5 C30,5 35,15 35,25 C35,35 25,38 20,38 C15,38 5,35 5,25 C5,15 10,5 20,5 Z" fill="url(#petal_grad)" />
+      <path d="M20,10 Q25,10 28,15" fill="none" stroke="#8B0000" stroke-width="0.5" opacity="0.1" />
+    </symbol>
+  </defs>
+
+  <!-- Background base -->
+  <rect width="200" height="200" fill="#FFFBF2" />
+
+  <!-- Scattered Petals -->
+  <g transform="translate(20, 30) rotate(15)">
+    <use href="#petal" width="30" height="30" />
+  </g>
+  <g transform="translate(140, 20) rotate(-20)">
+    <use href="#petal" width="25" height="25" />
+  </g>
+  <g transform="translate(80, 90) rotate(110)">
+    <use href="#petal" width="35" height="35" />
+  </g>
+  <g transform="translate(25, 150) rotate(45)">
+    <use href="#petal" width="28" height="28" />
+  </g>
+  <g transform="translate(160, 160) rotate(-60)">
+    <use href="#petal" width="32" height="32" />
+  </g>
+  <g transform="translate(110, 40) rotate(180)">
+    <use href="#petal" width="22" height="22" opacity="0.6" />
+  </g>
+  <g transform="translate(50, 100) rotate(25)">
+    <use href="#petal" width="20" height="20" opacity="0.5" />
+  </g>
+</svg>
